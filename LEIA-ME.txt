@@ -1,0 +1,5 @@
+MOVETECH — PROVA DE CONCEITO
+Publicação: https://dash.cloudflare.com/ > Workers & Pages > criar projeto Pages > Direct Upload > enviar este ZIP e publicar.
+Teste pelo Chrome no celular com HTTPS. Permita o microfone e, apenas ao selecionar olhar, a câmera. Voz depende do serviço do navegador e pode enviar áudio ao provedor. WebGazer é carregado pela internet a partir de https://webgazer.cs.brown.edu/webgazer.js; não há envio de imagens pelo código MoveTech. A disponibilidade e precisão da biblioteca devem ser verificadas em equipamento real. A câmera não é necessária para as demais funções.
+Olhar: celular apoiado, rosto iluminado; siga os nove pontos, valide no centro, mantenha o olhar 1,5s para selecionar. Desligue em Desligar olhar. Recalibre após mudar a posição do aparelho.
+Cadeira, automóvel, rotas e SOS são demonstrações; não há integração física ou acionamento real de emergência. Não usar para dirigir equipamento real.
