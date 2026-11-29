@@ -5707,7 +5707,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
       const eo=el('eyeOverlay'),ep=el('eyePoint'),ec=el('eyeCursor'),et=el('eyeToolbar');
       function eyeDelay(ms,fn){const id=setTimeout(fn,ms);eyeTimers.push(id);}
       function eyeClear(){if(eyeTarget){eyeTarget.classList.remove('eye-select');eyeTarget.style.removeProperty('--eye-progress');}eyeTarget=null;eyeSince=0;}
-      function eyeStop(){eyeGeneration++;eyeMode='off';el('eyeVideoPreview').hidden=true;el('eyeVideoPreview').srcObject=null;eyeTimers.forEach(clearTimeout);eyeTimers=[];clearInterval(eyeWatch);eyeClear();eyeLocked=null;eyeSmooth=null;eyeCallback=null;eo.hidden=true;ep.hidden=true;ec.hidden=true;et.hidden=true;eo.classList.remove('calibrating');try{eyeLib?.end()}catch(e){}document.querySelectorAll('video[id^="webgazer"]').forEach(v=>{v.srcObject?.getTracks().forEach(t=>t.stop());});stopChair(false,'Controle ocular desligado');}
+      function eyeStop(){eyeGeneration++;eyeMode='off';el('eyeVideoPreview').hidden=true;el('eyeVideoPreview').srcObject=null;eyeTimers.forEach(clearTimeout);eyeTimers=[];clearInterval(eyeWatch);eyeClear();eyeLocked=null;eyeSmooth=null;eyeCallback=null;eo.hidden=true;ep.hidden=true;ec.hidden=true;et.hidden=true;eo.classList.remove('calibrating');document.querySelectorAll('video[id^="webgazer"]').forEach(v=>{v.srcObject?.getTracks().forEach(t=>t.stop());});try{eyeLib?.end()}catch(e){}stopChair(false,'Controle ocular desligado');}
       function eyeLoadLib(){
         if(window.webgazer)return Promise.resolve(window.webgazer);
         if(!eyeLoad)eyeLoad=(async()=>{
@@ -5723,7 +5723,10 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         let phase='biblioteca',stream=null;
         try{
           el('eyeMessage').textContent='Preparando reconhecimento do olhar…';const lib=await eyeLoadLib();if(gen!==eyeGeneration)return;eyeLib=lib;
-          phase='camera';el('eyeMessage').textContent='Autorize a câmera frontal.';try{await lib.setCameraConstraints?.({facingMode:'user',width:{ideal:640},height:{ideal:480}});}catch(e){console.warn('Resolução da câmera:',e);}
+          phase='camera';el('eyeMessage').textContent='Autorize a câmera frontal.';/* WebGazer 3.5.3 passes camConstraints directly to getUserMedia. */
+          const cameraConstraints={audio:false,video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}}};
+          if(lib.params)lib.params.camConstraints=cameraConstraints;else if(typeof lib.setCameraConstraints==='function')await lib.setCameraConstraints(cameraConstraints);
+          if(gen!==eyeGeneration)return;
           phase='modelo';el('eyeMessage').textContent='Preparando a câmera e a detecção do rosto…';lib.saveDataAcrossSessions?.(false);lib.setGazeListener(data=>{if(gen===eyeGeneration)eyePrediction(data);});
           const start=Promise.resolve(lib.begin()).then(()=>{if(gen!==eyeGeneration){try{lib.end()}catch(e){}throw Error('Cancelado');}});let timeout;try{await Promise.race([start,new Promise((_,r)=>{timeout=setTimeout(()=>r(Error('Tempo de inicialização excedido')),60000);})]);}finally{clearTimeout(timeout);}if(gen!==eyeGeneration)return;
           phase='rosto';const until=performance.now()+35000;while(typeof lib.isReady==='function'&&!lib.isReady()&&performance.now()<until){await new Promise(r=>setTimeout(r,250));if(gen!==eyeGeneration)return;}if(typeof lib.isReady==='function'&&!lib.isReady())throw Error('Rastreador não ficou pronto');
