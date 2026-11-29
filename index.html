@@ -2176,6 +2176,37 @@ html[data-contrast="high"] .splash-chip{border-color:#facc15;color:#fff;backgrou
 #appShell:not(.ux-settings-open) #btnVoiceGuide,#appShell:not(.ux-settings-open) #btnHighContrast,#appShell:not(.ux-settings-open) #btnAppInstallPwa,#appShell:not(.ux-settings-open) .ux-technical{display:none!important}
 #appShell .chip-status{display:none}#appShell.ux-settings-open .chip-status{display:inline-flex}#uxAppSettings{min-height:48px}
 body:not(.ux-app-demo) #voiceDemoDock:not(.wizard-active-dock){display:none}.app-shell{padding-bottom:100px}.app-header .header-row-top{gap:12px}.app-header .status-cluster{gap:8px}.app-header .pill-btn{min-height:44px}
+
+/* 3.5: cadeira em primeiro plano */
+#appShell.chair-focus .app-main{padding:8px 10px;max-width:1100px;margin:0 auto;width:100%}
+#appShell.chair-focus #panel-chair .grid-2{display:flex;flex-direction:column;gap:8px}
+#appShell.chair-focus #panel-chair .grid-2>.card:last-child{order:-1;gap:6px;padding:9px}
+#appShell.chair-focus #panel-chair .grid-2>.card:first-child{padding:10px;gap:8px}
+#appShell.chair-focus #panel-chair .card-head{padding-bottom:4px}
+#appShell.chair-focus #chairCanvasWrap{height:clamp(190px,42dvh,510px);min-height:0;flex:none}
+#appShell.chair-focus #panel-chair .sim-stats-bar{padding:6px;font-size:.78rem;gap:4px}
+#appShell.chair-focus #panel-chair .sim-stats-bar>div{gap:8px!important}
+#appShell.chair-focus:not(.ux-settings-open) #panel-chair .grid-2>.card:first-child>.card-head,#appShell.chair-focus:not(.ux-settings-open) #chairProfileHint,#appShell.chair-focus:not(.ux-settings-open) #chairOcularTechNote,#appShell.chair-focus:not(.ux-settings-open) #panel-chair .speed-box{display:none!important}
+#appShell.chair-focus #panel-chair .dpad-grid{gap:5px;max-width:none;grid-template-columns:repeat(5,minmax(0,1fr))}
+#appShell.chair-focus #panel-chair .dpad-grid>div{display:none}
+#appShell.chair-focus #panel-chair .dir-btn{min-height:58px;font-size:.72rem;padding:3px}
+#appShell.chair-focus #panel-chair .dir-btn .btn-content{gap:2px}
+#appShell.chair-focus #panel-chair .voice-cmd-chips{padding:4px;gap:4px}
+#appShell.chair-focus #panel-chair .voice-chip-btn{min-height:44px;padding:4px 6px}
+#appShell.chair-focus #panel-chair #chairFeedback{padding:6px 8px;min-height:32px;font-size:.8rem}
+#appShell.chair-focus .simulation-strip{font-size:.68rem;padding:3px 6px}
+#appShell.chair-focus .app-header{padding:5px 10px;gap:3px}
+#appShell.chair-focus .tab-bar{display:flex;padding:4px;gap:4px}
+#appShell.chair-focus .tab-btn{min-width:0;min-height:42px;padding:4px;font-size:.75rem}
+
+#appShell.chair-focus .safety-dock{padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+#appShell.chair-focus .btn-safety-stop,#appShell.chair-focus .btn-safety-sos{min-height:48px;font-size:.75rem;padding:5px}
+#appShell.chair-focus{padding-bottom:75px}
+#appShell.chair-focus #btnDockMic{display:none}
+#appShell.chair-focus .safety-dock-inner{grid-template-columns:1.4fr 1fr}
+#appShell.chair-focus #btnResetChair{min-height:40px;font-size:.72rem;padding:4px 8px}
+@media(max-width:600px){#appShell.chair-focus #chairCanvasWrap{height:clamp(175px,33dvh,330px)}#appShell.chair-focus .brand-copy>span{display:none}#appShell.chair-focus .status-cluster{gap:4px}#appShell.chair-focus .app-header .pill-btn{min-height:42px;padding:4px 8px}#appShell.chair-focus #panel-chair .voice-cmd-chips>span{display:none}#appShell.chair-focus .sim-stats-bar #teleZone{font-size:.66rem}#appShell.chair-focus #panel-chair .dir-btn{min-height:54px}}
+#eyeOverlay.calibrating #eyeMessage{max-width:95vw}#eyeOverlay.calibrating #eyePoint{z-index:2}#eyeDiagnostics{font-size:.8rem;color:var(--text-secondary);overflow-wrap:anywhere}#eyeDiagnostics[hidden]{display:none}
 </style>
 
 <style>
@@ -2191,9 +2222,25 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<style>.ux-access select{font:inherit;color:var(--text-main);background:var(--bg-surface-2);border:1px solid var(--border-strong);border-radius:10px;min-height:48px;padding:10px;width:100%}.ux-access label{font-weight:700}#uxMicTestPanel meter{width:100%;height:20px}#uxMicTestPanel[hidden]{display:none}</style></head>
+<style>.ux-access select{font:inherit;color:var(--text-main);background:var(--bg-surface-2);border:1px solid var(--border-strong);border-radius:10px;min-height:48px;padding:10px;width:100%}.ux-access label{font-weight:700}#uxMicTestPanel meter{width:100%;height:20px}#uxMicTestPanel[hidden]{display:none}</style>
+<style>
+#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips [data-say="Ir para frente"],#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips [data-say="Esquerda"],#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips [data-say="Direita"],#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips [data-say="Ré"],#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips [data-say="Parar"]{display:none}
+#appShell.chair-focus:not(.ux-settings-open) #chairVoiceChips{order:2;justify-content:center;gap:5px}
+#appShell.chair-focus #chairFeedback{order:3}
+#appShell.chair-focus .dir-btn{min-height:58px}
+#appShell.chair-focus .app-header .header-row-top{gap:6px}
+#appShell.chair-focus .sim-stats-bar{flex-wrap:wrap}
+#appShell.chair-focus #chairCanvasWrap{height:clamp(190px,43dvh,500px)}
+#appShell.chair-focus .app-header .brand-copy>span{display:none!important}
+#appShell.chair-focus .simulation-strip{font-size:11px;line-height:1.25}
+#eyeVideoPreview{width:min(250px,60vw);max-height:150px;object-fit:contain;border:1px solid var(--border);border-radius:12px;transform:scaleX(-1)}
+#eyeVideoPreview[hidden]{display:none}
+@media(max-width:600px){#appShell.chair-focus .header-row-top{flex-wrap:nowrap}#appShell.chair-focus .status-cluster{flex-wrap:nowrap;gap:4px}#appShell.chair-focus #appUserBadge{display:none}#appShell.chair-focus .brand-icon{width:32px;height:32px}#appShell.chair-focus .brand-lockup{gap:5px}#appShell.chair-focus .brand-copy strong{font-size:1.02rem}#appShell.chair-focus #btnAppMic{font-size:.74rem;gap:4px}#appShell.chair-focus #btnAppMic .voice-waves{display:none}#appShell.chair-focus #uxAppSettings{font-size:.74rem}#appShell.chair-focus #chairCanvasWrap{height:clamp(180px,35dvh,330px)}#appShell.chair-focus .card-title{font-size:.92rem}#appShell.chair-focus #panel-chair .grid-2>.card:first-child{padding:8px}#appShell.chair-focus .sim-stats-bar #teleZone{display:none}#appShell.chair-focus .app-voice-status{font-size:.76rem}#appShell.chair-focus .voice-chip-btn{min-height:44px}}
+@media(max-height:760px) and (max-width:600px){#appShell.chair-focus #chairCanvasWrap{height:clamp(160px,29dvh,240px)}#appShell.chair-focus .dir-btn{min-height:48px}}
+</style>
+</head>
 <body>
-<section id="eyeOverlay" role="dialog" aria-modal="true" aria-labelledby="eyeTitle" hidden><h2 id="eyeTitle">Controle pelo olhar</h2><p id="eyeMessage" role="status">Preparando câmera…</p><button id="eyeRetry" class="btn-primary" hidden>Recalibrar</button><button id="eyeCancel" class="btn-secondary">Cancelar</button><div id="eyePoint" hidden aria-hidden="true"></div></section><div id="eyeCursor" hidden aria-hidden="true"></div><div id="eyeToolbar" hidden><span id="eyeState" role="status">Olhar ativo</span><button id="eyePause">Desligar olhar</button></div>
+<section id="eyeOverlay" role="dialog" aria-modal="true" aria-labelledby="eyeTitle" hidden><h2 id="eyeTitle">Controle pelo olhar</h2><p id="eyeMessage" role="status">Preparando câmera…</p><video id="eyeVideoPreview" muted autoplay playsinline hidden aria-label="Prévia da câmera"></video><small id="eyeDiagnostics" hidden></small><button id="eyeRetry" class="btn-primary" hidden>Recalibrar</button><button id="eyeCancel" class="btn-secondary">Cancelar</button><div id="eyePoint" hidden aria-hidden="true"></div></section><div id="eyeCursor" hidden aria-hidden="true"></div><div id="eyeToolbar" hidden><span id="eyeState" role="status">Olhar ativo</span><button id="eyePause">Desligar olhar</button></div>
 
   <div class="app-splash" id="appSplash" aria-hidden="true" aria-label="Abertura do MoveTech">
     <div class="splash-card">
@@ -2604,7 +2651,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
   <!-- =====================================================================
        PARTE B: INTERFACE PRINCIPAL DO PWA
        ===================================================================== -->
-  <div class="app-shell hidden" id="appShell"><div class="simulation-strip">PROTÓTIPO INTERATIVO • Nenhum equipamento, chamada ou GPS real conectado</div>
+  <div class="app-shell hidden" id="appShell"><div class="simulation-strip">SIMULAÇÃO • Nenhum equipamento real conectado</div>
 
     <!-- Cabeçalho Compacto de App -->
     <header class="app-header" role="banner">
@@ -2727,9 +2774,9 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
             <div class="voice-cmd-chips hidden" id="chairVoiceChips">
               <span style="font-size:0.75rem; font-weight:800; color:var(--primary);">🎙 Comandos de Voz:</span>
               <button class="voice-chip-btn" data-say="Ir para frente" type="button">"Frente"</button>
-              <button class="voice-chip-btn" data-say="Esquerda" type="button">"Esquerda"</button>
-              <button class="voice-chip-btn" data-say="Direita" type="button">"Direita"</button>
-              <button class="voice-chip-btn" data-say="Ré" type="button">"Ré"</button>
+              <button class="voice-chip-btn" data-say="Esquerda" type="button">"Esquerda 90°"</button>
+              <button class="voice-chip-btn" data-say="Direita" type="button">"Direita 90°"</button>
+              <button class="voice-chip-btn" data-say="Esquerda 45" type="button">← 45°</button><button class="voice-chip-btn" data-say="Direita 45" type="button">45° →</button><button class="voice-chip-btn" data-say="Meia volta" type="button">Meia volta</button><button class="voice-chip-btn" data-say="Ré" type="button">"Ré"</button>
               <button class="voice-chip-btn" data-say="Parar" type="button">"Parar"</button>
             </div>
 
@@ -3270,14 +3317,14 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
           <span class="adaptive-progress"></span>
           <span class="adaptive-progress-bar"></span>
           <span class="dwell-ring-badge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="3.5"/><circle class="dwell-ring-circle" cx="18" cy="18" r="14" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"/></svg></span>
-          <span class="btn-content">■ PARAR (FREIO IMEDIATO)</span>
+          <span class="btn-content">■ PARAR</span>
         </button>
 
         <button class="btn-safety-sos" id="btnOpenSos" type="button">
           <span class="adaptive-progress"></span>
           <span class="adaptive-progress-bar"></span>
           <span class="dwell-ring-badge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="3.5"/><circle class="dwell-ring-circle" cx="18" cy="18" r="14" fill="none" stroke="#000000" stroke-width="3.5" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round"/></svg></span>
-          <span class="btn-content">⚠ SOS EM CASCATA</span>
+          <span class="btn-content">⚠ SOS</span>
         </button>
 
         <button class="btn-safety-mic" id="btnDockMic" type="button">
@@ -4017,7 +4064,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         // Troca de abas por voz
         if (txt.includes('abrir cadeira')) { setActiveTab('chair'); return; }
         if (txt.includes('abrir rota') || txt.includes('abrir mapa')) { setActiveTab('nav'); return; }
-        if (txt.includes('abrir carro') || txt.includes('abrir automotivo')) { setActiveTab('auto'); return; }
+        if (txt.includes('abrir carro') || txt.includes('abrir automotivo')) { showToast('O controle por voz é destinado à cadeira virtual.'); return; }
         if (txt.includes('abrir comunicacao') || txt.includes('abrir caa')) { setActiveTab('caa'); return; }
 
         // 4) Comandos da Aba Cadeira (funcionam no perfil Voz, Voz Combinada ou via Demo)
@@ -4079,7 +4126,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
             state.auto.deadzone = Math.min(15, state.auto.deadzone + 3);
             document.getElementById('sliderDeadzone').value = state.auto.deadzone;
             syncAutoUI();
-            speak(`Zona morta ajustada para ${state.auto.deadzone} graus.`, true);
+            speak('Filtro ajustado.', true);
             return;
           }
         }
@@ -4388,7 +4435,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
 
       // Primeira interação no Wizard dispara boas-vindas se navegador bloqueou autoplay inicial
       document.getElementById('wizardScreen').addEventListener('pointerdown', (e) => {
-        if (state.view === 'wizard' && state.wizStep === 1 && state.voiceGuide && !state.welcomeSpoken) {
+        if (state.view === 'wizard' && state.wizStep === 1 && state.voiceGuide && !state.welcomeSpoken && !document.getElementById('uxShell')) {
           if (e.target && e.target.id === 'btnPlayWelcome') return;
           state.welcomeSpoken = true;
           speak(WELCOME_MSG);
@@ -4463,7 +4510,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         const hints = {
           padrao: 'Modo Padrão: resposta imediata ao segurar qualquer direção e parada instantânea ao soltar.',
           antitremor: 'Modo Anti-Tremor: exige segurar por 0,5s (ignora toques rápidos), absorve micro-soltadas de até 0,25s e trava velocidade em 40%.',
-          voz: 'Modo Controle por Voz: diga "Frente", "Esquerda", "Direita", "Ré" ou "Parar" pelo microfone (ou clique nos chips de voz abaixo).',
+          voz: 'Diga “frente”, “esquerda”, “direita”, “esquerda 45”, “direita 45”, “meia volta”, “ré” ou “parar”. Os giros são relativos à direção atual.',
           ocular: 'Olhar experimental: ative a câmera em Ajustes, calibre e mantenha o olhar sobre uma opção. Sem câmera, use o cursor convencional.',
           varredura: 'Modo Varredura: ciclo automático de 1,5s pelos comandos. Confirme na barra amarela acima ou com a tecla Espaço.'
         };
@@ -4475,7 +4522,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         if (announce) {
           const msg = 'Perfil alterado para ' + PROFILE_LABELS[prof];
           showToast(msg);
-          speak(msg);
+          speak('Perfil alterado.');
         }
       }
 
@@ -4488,6 +4535,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         if (state.nav.reportingMode) toggleReportMode(false);
 
         state.activeTab = tabId;
+        document.getElementById('appShell').classList.toggle('chair-focus',tabId==='chair');
 
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const isAct = btn.dataset.tab === tabId;
@@ -4551,9 +4599,9 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
 
         const msg = fullDemo
           ? 'Modo Banca completo ativado com todas as 4 abas liberadas.'
-          : `MoveTech pronto para ${state.config.userName}.`;
+          : 'MoveTech pronto. Você já pode começar.';
         showToast(msg);
-        speak(msg);
+        speak(state.activeTab==='chair'&&(state.profile==='voz'||state.voiceCombo)?'Cadeira pronta. Pode começar.':msg);
         refreshDemoVoiceChips();
       }
 
@@ -4687,7 +4735,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
           barWrap.classList.remove('hidden');
           barFill.style.width = '100%';
           btnNoAns.classList.remove('hidden');
-          speak(`Simulando alerta ao primeiro responsável, ${state.config.resp1Name}.`, true);
+          speak('Simulando alerta ao primeiro contato.', true);
         } else if (stepNum === 2) {
           p1.classList.add('missed');
           p2.classList.add('active');
@@ -4701,7 +4749,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
           barWrap.classList.remove('hidden');
           barFill.style.width = '100%';
           btnNoAns.classList.remove('hidden');
-          speak(`Simulando falta de resposta. Próximo contato, ${state.config.resp2Name}.`, true);
+          speak('Simulando falta de resposta. Próximo contato.', true);
         } else {
           p1.classList.add('missed');
           p2.classList.add('missed');
@@ -4949,6 +4997,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
           state.chair.voicePulseTimer = null;
         }
 
+        state.chair.turnTarget=null;
         const changed = state.chair.activeDir !== dir;
         state.chair.activeDir = dir;
         state.chair.speedPct = state.chair.maxSpeedPct;
@@ -4965,19 +5014,19 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
       }
 
       // Deslocamento seguro controlado por comando de voz (avança/gira por pulso controlado e para)
-      function executeVoiceChairMove(dir) {
-        const names = { FWD: 'Frente', REV: 'Ré', LEFT: 'Esquerda', RIGHT: 'Direita' };
-        const pulseMs = (dir === 'LEFT' || dir === 'RIGHT') ? 700 : 1700;
-        startChairMove(dir, 'Comando de Voz');
-        // Sem narração durante o movimento virtual: mantém o microfone livre para parar.
-        state.chair.voicePulseTimer = setTimeout(() => {
-          state.chair.voicePulseTimer = null;
-          stopChair(false, 'Pulso seguro concluído');
-          setChairFeedback(`Avanço seguro (${names[dir]}) concluído. Diga outro comando.`, 'ok');
-        }, pulseMs);
+      function executeVoiceChairMove(dir, degrees=90) {
+        stopChair(false,'Novo comando');
+        startChairMove(dir, 'Comando de voz');
+        if(dir==='LEFT'||dir==='RIGHT'){
+          state.chair.turnTarget=state.chair.angle+(dir==='LEFT'?-1:1)*Math.min(360,Math.max(1,degrees))*Math.PI/180;
+          state.chair.voicePulseTimer=setTimeout(()=>stopChair(false,'Limite de tempo'),9000);
+          return;
+        }
+        state.chair.voicePulseTimer=setTimeout(()=>{stopChair(false,'Deslocamento concluído');setChairFeedback('Deslocamento concluído.','ok');},1700);
       }
 
       function stopChair(announce = false, reason = 'Parado') {
+        state.chair.turnTarget=null;
         if (state.chair.voicePulseTimer) {
           clearTimeout(state.chair.voicePulseTimer);
           state.chair.voicePulseTimer = null;
@@ -5127,10 +5176,11 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         const movePx = 135 * factor;
         const turnRad = 2.1 * Math.max(0.45, factor);
 
-        if (dir === 'LEFT') {
-          state.chair.angle -= turnRad * dt;
-        } else if (dir === 'RIGHT') {
-          state.chair.angle += turnRad * dt;
+        if (dir === 'LEFT' || dir === 'RIGHT') {
+          const step=turnRad*dt*(dir==='LEFT'?-1:1), target=state.chair.turnTarget;
+          if(Number.isFinite(target)&&Math.abs(target-state.chair.angle)<=Math.abs(step)){
+            state.chair.angle=target;stopChair(false,'Giro concluído');setChairFeedback('Giro concluído. Diga frente ou outro comando.','ok');
+          }else state.chair.angle+=step;
         } else if (dir === 'FWD' || dir === 'REV') {
           const sign = dir === 'FWD' ? 1 : -0.65;
           const nx = state.chair.x + Math.cos(state.chair.angle) * movePx * dt * sign;
@@ -5144,6 +5194,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
             const z = document.getElementById('teleZone');
             z.textContent = 'Obstáculo detectado';
             z.className = 'badge badge-warn';
+            stopChair(false,'Obstáculo');setChairFeedback('Obstáculo à frente. Cadeira parada.','warn');speak('Obstáculo à frente. Cadeira parada.');
             return;
           }
         }
@@ -5457,17 +5508,17 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
       let uxPage='welcome', uxHistory=[], uxScanOn=false, uxEyeOn=false, uxScanTimer=null, uxScanTarget=null, uxScanPos=-1, uxDwellTimer=null, uxDwellTarget=null, uxVoiceRequested=false, uxDemoOn=false;
       let uxChoices=[], uxPrompt='', uxField=null, uxAnswer='';
       let voicePermissionEpoch=0,voicePermissionPending=false,voiceWelcomePending=false,voiceWelcomeSpoken=false,voiceNotice="",voiceTesting=false;
-      const neuralPrompts={"welcome": "Olá! Vamos começar? Diga voz, toque ou ajuda.", "name": "Como podemos chamar você? Diga seu nome ou pule.", "purpose": "Como podemos ajudar? Diga cadeira, rotas ou carro.", "touch": "Você consegue tocar na tela? Sim, com dificuldade, ou não.", "tremor": "Quer evitar toques acidentais? Diga sim ou não.", "speech": "Você consegue usar a voz?", "voicechoice": "Prefere usar somente a voz, ou voz e olhar?", "eyevoice": "Vamos combinar voz e olhar?", "novOICE": "Prefere usar o olhar, um acionador, ou receber ajuda?", "eyesolo": "Quer experimentar o controle pelo olhar?", "support": "Você pode usar a varredura, ou voltar às opções.", "camera": "Vamos testar o olhar? Diga ativar câmera, ou agora não.", "contact": "Quer cadastrar um contato de confiança? É opcional.", "contactName": "Qual é o nome do contato? Diga o nome ou pule.", "contactPhone": "Qual é o telefone do contato? Diga os números ou pule.", "second": "Quer adicionar outro contato?", "contact2Name": "Qual é o nome do segundo contato? Diga o nome ou pule.", "contact2Phone": "Qual é o telefone do segundo contato? Diga os números ou pule.", "done": "Tudo pronto! Diga entrar para começar.", "preview": "Olá. Que bom ter você aqui. Vamos começar, no seu ritmo?"};
+      const neuralPrompts={"welcome": "Olá! Vamos começar? Diga voz, toque ou ajuda.", "name": "Como podemos chamar você? Diga seu nome ou pule.", "purpose": "Como podemos ajudar? Diga cadeira, rotas ou carro.", "touch": "Você consegue tocar na tela? Sim, com dificuldade, ou não.", "tremor": "Quer evitar toques acidentais? Diga sim ou não.", "speech": "Você consegue usar a voz?", "voicechoice": "Prefere usar somente a voz, ou voz e olhar?", "eyevoice": "Vamos combinar voz e olhar?", "novOICE": "Prefere usar o olhar, um acionador, ou receber ajuda?", "eyesolo": "Quer experimentar o controle pelo olhar?", "support": "Você pode usar a varredura, ou voltar às opções.", "camera": "Vamos testar o olhar? Diga ativar câmera, ou agora não.", "contact": "Quer cadastrar um contato de confiança? É opcional.", "contactName": "Qual é o nome do contato? Diga o nome ou pule.", "contactPhone": "Qual é o telefone do contato? Diga os números ou pule.", "second": "Quer adicionar outro contato?", "contact2Name": "Qual é o nome do segundo contato? Diga o nome ou pule.", "contact2Phone": "Qual é o telefone do segundo contato? Diga os números ou pule.", "done": "Tudo pronto! Diga entrar para começar.", "preview": "Olá. Que bom ter você aqui. Vamos começar, no seu ritmo?", "purposeVoice": "Você pode usar cadeira de rodas ou rotas acessíveis. Como podemos ajudar?", "app_00": "Modo por voz ativado. Vamos cadastrar seu nome e responsáveis.", "app_01": "Modo responsável selecionado. Avançando para o cadastro.", "app_02": "Locomoção urbana selecionada. Avançando.", "app_03": "Cadeira motorizada integrada selecionada. Avançando.", "app_04": "Módulo automotivo selecionado. Indo direto para o resumo.", "app_05": "Perfil anti-tremor selecionado.", "app_06": "Controle ocular selecionado. Você pode calibrar no alvo verde e combinar com voz.", "app_07": "Controle por voz selecionado. Você poderá comandar a cadeira falando.", "app_08": "Perfil varredura selecionado.", "app_09": "Perfil padrão selecionado.", "app_10": "Rota MoveTech acessível selecionada.", "app_11": "Rota comum selecionada. Atenção às barreiras.", "app_12": "Volante centralizado em zero grau.", "app_13": "Filtro ajustado.", "app_14": "Guia por voz ativado.", "app_15": "Dados de exemplo preenchidos.", "app_16": "Filtro anti-tremor validado.", "app_17": "Calibração ocular confirmada.", "app_18": "Parada de emergência acionada.", "app_19": "Simulando alerta ao primeiro contato.", "app_20": "Simulando falta de resposta. Próximo contato.", "app_21": "Simulação concluída. Nenhum chamado foi enviado ao SAMU.", "app_22": "Alarme falso cancelado.", "app_23": "Cadeira parada.", "app_24": "Diga continuar ou voltar.", "app_25": "Não entendi o telefone. Dite os números novamente ou diga pular.", "app_26": "Anotado: ", "app_27": "Toque selecionado. Diga continuar.", "app_28": "Voz combinada ativada. Diga continuar.", "app_30": "Iniciando rota acessível MoveTech saindo do Bairro.", "app_31": "Rampa de acesso a 20 metros à frente. Calçada nivelada.", "app_32": "Travessia acessível rebaixada à frente.", "app_33": "Rampa de acesso à esquerda na Avenida Independência.", "app_34": "Travessia segura concluída. Siga reto rumo ao Centro.", "app_35": "Rampa de acesso a 20 metros à direita.", "app_36": "Chegada ao Centro concluída com segurança e autonomia.", "app_37": "Iniciando rota comum mais curta, atenção às barreiras físicas.", "app_38": "Virando à esquerda na Rua das Flores.", "app_39": "Atenção: degrau sem rampa detectado à frente.", "app_40": "Atenção: calçada irregular com risco de trepidação forte.", "app_41": "Atenção: segundo degrau sem rampa antes do cruzamento.", "app_42": "Fim da rota comum no Centro. Três barreiras registradas.", "app_43": "Olá!", "app_44": "Pode me dar passagem, por favor?", "app_45": "Preciso de ajuda", "app_46": "Obrigado(a)", "app_47": "Pode repetir, por favor?", "app_48": "Quero ir para casa", "app_49": "MoveTech pronto. Você já pode começar.", "app_50": "Modo Banca completo ativado com todas as 4 abas liberadas.", "app_51": "Alto contraste ativado.", "app_52": "Alto contraste desligado.", "app_53": "Controle ocular combinado com voz ativado.", "app_54": "Apenas controle ocular ativado.", "app_55": "Cadeira pronta. Pode começar.", "app_56": "Perfil alterado.", "app_57": "Calibração iniciada. Siga os pontos com os olhos.", "app_58": "Olhar pronto.", "app_59": "Olhe para o centro.", "touch35": "Você consegue tocar na tela?", "tremor35": "Quer evitar toques acidentais?", "camera35": "Quer testar o controle pelo olhar?", "welcome35": "Olá! Você pode usar voz, toque ou ajuda. Como prefere começar?", "voicechoice35": "Você prefere somente voz, ou voz e olhar? Como prefere usar?", "contactName35": "Qual é o nome do contato?", "contactPhone35": "Qual é o telefone do contato?", "contact2Name35": "Qual é o nome do segundo contato?", "contact2Phone35": "Qual é o telefone do segundo contato?", "name35": "Como podemos chamar você?", "done35": "Tudo pronto! Podemos começar?", "welcomeLegacy": "Bem-vindo ao MoveTech. Escolha como prefere começar. Para usar a voz, permita o microfone quando o navegador solicitar. Também pode usar toque, um acionador ou apoio de outra pessoa.", "obstacle": "Obstáculo à frente. Cadeira parada.", "eyevoice35": "Quer combinar voz e olhar?", "novOICE35": "Você pode usar olhar, acionador ou ajuda. Qual opção prefere?", "support35": "Podemos tentar a varredura ou voltar às opções. O que prefere?"};
       const uxProfileNames={padrao:'Toque',antitremor:'Toque com proteção contra tremores',voz:'Voz',ocular:'Olhar experimental',varredura:'Varredura'};
       const uxModuleNames={level1:'Rotas acessíveis',level2:'Cadeira de rodas e rotas',level3:'Adaptação automotiva'};
       const el=id=>document.getElementById(id);
       const opt=(label,go,aliases=[],icon='')=>({label,go,aliases,icon});
       function uxGoto(page,back=false){if(!back&&page!==uxPage)uxHistory.push(uxPage);uxPage=page;voiceNotice='';uxRender(true);}
       function uxBack(){if(uxHistory.length){uxPage=uxHistory.pop();voiceNotice='';uxRender(true);}}
-      function uxProfile(p,combo=false){selectWizardProfile(p);state.config.combineVoiceWithOcular=combo;uxGoto(p==='ocular'?'camera':'contact');}
+      function uxProfile(p,combo=false){if(state.config.scenario==='level3'&&(p==='voz'||combo)){selectScenario('level2');showToast('Controle por voz disponível na cadeira virtual.');}selectWizardProfile(p);state.config.combineVoiceWithOcular=combo;uxGoto(p==='ocular'?'camera':'contact');}
       function uxStart(mode){selectEntryMode(mode);voicePermissionEpoch++;voicePermissionPending=false;voiceWelcomePending=false;if(mode==='voz'){uxVoiceRequested=true;if(!state.speech.wanted){toggleMicrophone(true);}}else{toggleMicrophone(false);}uxGoto('name');}
       function uxFieldSave(value){if(!uxField)return;let v=value.trim();if(uxField.includes('Phone')&&v){v=parseDigits(v);if(v.length<8||v.length>15){voiceNotice='Confira o telefone ou escolha Pular.';uxSync();return;}}el(uxField).value=v;syncInputsToConfig();uxGoto(uxAnswer);}
-      function uxScreen(kicker,title,desc,choices,field=null,next=null){uxChoices=choices;uxField=field;uxAnswer=next;uxPrompt=neuralPrompts[uxPage]||title;uxMain.replaceChildren();const q=document.createElement('div');q.className='ux-question';if(uxPage==='welcome'||uxPage==='done'){let mark=document.createElement('div');mark.className='ux-mark';mark.setAttribute('aria-hidden','true');mark.textContent=uxPage==='welcome'?'✦':'✓';q.append(mark);}const tag=document.createElement('div');tag.className='ux-label';tag.textContent=kicker;q.append(tag);const h=document.createElement('h1');h.className='ux-title';h.id='uxTitle';h.tabIndex=-1;h.textContent=title;q.append(h);if(desc){const d=document.createElement('p');d.className='ux-desc';d.textContent=desc;q.append(d);}uxMain.append(q);
+      function uxScreen(kicker,title,desc,choices,field=null,next=null){uxChoices=choices;uxField=field;uxAnswer=next;uxPrompt=neuralPrompts[uxPage+'35']||neuralPrompts[uxPage]||title;uxMain.replaceChildren();const q=document.createElement('div');q.className='ux-question';if(uxPage==='welcome'||uxPage==='done'){let mark=document.createElement('div');mark.className='ux-mark';mark.setAttribute('aria-hidden','true');mark.textContent=uxPage==='welcome'?'✦':'✓';q.append(mark);}const tag=document.createElement('div');tag.className='ux-label';tag.textContent=kicker;q.append(tag);const h=document.createElement('h1');h.className='ux-title';h.id='uxTitle';h.tabIndex=-1;h.textContent=title;q.append(h);if(desc){const d=document.createElement('p');d.className='ux-desc';d.textContent=desc;q.append(d);}uxMain.append(q);
         if(field){const f=document.createElement('form');f.className='ux-options';const input=document.createElement('input');input.type=field.includes('Phone')?'tel':'text';input.id='uxInput';input.className='ux-input';input.setAttribute('aria-labelledby','uxTitle');input.placeholder=field.includes('Phone')?'Digite o telefone':'Digite aqui';input.value=el(field).value;input.autocomplete=field==='inpUserName'?'given-name':'off';f.append(input);const b=document.createElement('button');b.type='submit';b.className='ux-option primary';b.textContent='Continuar';f.append(b);f.onsubmit=e=>{e.preventDefault();uxFieldSave(input.value);};uxMain.append(f);}
         const list=document.createElement('div');list.className='ux-options';choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='ux-option'+(!field&&i===0?' primary':'');if(c.icon){const a=document.createElement('span');a.className='ux-icon';a.setAttribute('aria-hidden','true');a.textContent=c.icon;b.append(a);}const t=document.createElement('span');t.textContent=c.label;b.append(t);const ar=document.createElement('span');ar.className='ux-arrow';ar.setAttribute('aria-hidden','true');ar.textContent='›';b.append(ar);b.onclick=c.go;list.append(b);});uxMain.append(list);
       }
@@ -5475,7 +5526,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         switch(uxPage){
           case 'welcome':uxScreen('Boas-vindas','Vamos começar?','Vamos configurar o MoveTech do seu jeito.',[opt('Começar por voz',()=>uxStart('voz'),['voz','comecar','iniciar'],''),opt('Começar por toque',()=>uxStart('toque'),['toque'],''),opt('Tenho ajuda de outra pessoa',()=>uxStart('cuidador'),['cuidador','responsavel','ajuda','com ajuda'],'')]);break;
           case 'name':uxScreen('Sobre você','Como podemos chamar você?','Diga seu nome ou digite abaixo.',[opt('Pular',()=>uxFieldSave(''),['pular','sem nome'])],'inpUserName','purpose');break;
-          case 'purpose':uxScreen('Seu dia a dia','Como vamos ajudar você?','Escolha o que deseja usar primeiro.',[opt('Cadeira de rodas',()=>{selectScenario('level2');uxGoto('touch');},['cadeira','cadeira motorizada'],'♿'),opt('Rotas acessíveis',()=>{selectScenario('level1');uxGoto('touch');},['rotas','so celular','celular'],'↗'),opt('Adaptação automotiva',()=>{selectScenario('level3');uxGoto('touch');},['carro','veicular','automotivo'],'')]);break;
+          case 'purpose':uxScreen('Seu dia a dia','Como vamos ajudar você?','Escolha o que deseja usar primeiro.',[opt('Cadeira de rodas',()=>{selectScenario('level2');uxGoto('touch');},['cadeira','cadeira motorizada'],'♿'),opt('Rotas acessíveis',()=>{selectScenario('level1');uxGoto('touch');},['rotas','so celular','celular'],'↗'),...(state.config.entryMode==='voz'?[]:[opt('Adaptação automotiva',()=>{selectScenario('level3');uxGoto('touch');},['carro','veicular','automotivo'],'')])]);if(state.config.entryMode==='voz')uxPrompt=neuralPrompts.purposeVoice;break;
           case 'touch':uxScreen('Seu controle','Você consegue tocar na tela?','Escolha a opção mais confortável para você.',[opt('Sim',()=>uxProfile('padrao'),['sim','consigo']),opt('Com dificuldade',()=>uxGoto('tremor'),['dificuldade','tremor']),opt('Não',()=>uxGoto('speech'),['nao','nao consigo'])]);break;
           case 'tremor':uxScreen('Seu controle','Quer evitar toques acidentais?','O MoveTech pode esperar um toque mais firme antes de aceitar um comando.',[opt('Sim, usar proteção',()=>uxProfile('antitremor'),['sim','protecao','anti-tremor','antitremor']),opt('Prefiro outra forma',()=>uxGoto('speech'),['nao','outra forma','voz','olhos'])]);break;
           case 'speech':uxScreen('Seu controle','Você consegue usar a voz?','Podemos usar a fala para controlar o aplicativo.',[opt('Sim',()=>uxGoto('voicechoice'),['sim','consigo','voz']),opt('Não',()=>uxGoto('novOICE'),['nao','nao consigo'])]);break;
@@ -5491,7 +5542,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
           case 'second':uxScreen('Segurança','Quer adicionar outro contato?','É opcional.',[opt('Adicionar outro',()=>uxGoto('contact2Name'),['sim','adicionar']),opt('Não, continuar',()=>uxGoto('done'),['nao','continuar','pular'])]);break;
           case 'contact2Name':uxScreen('Segurança','Qual é o nome do segundo contato?','',[opt('Pular',()=>uxGoto('done'),['pular'])],'inpResp2Name','contact2Phone');break;
           case 'contact2Phone':uxScreen('Segurança','Qual é o telefone do segundo contato?','',[opt('Pular',()=>uxGoto('done'),['pular'])],'inpResp2Phone','done');break;
-          case 'done':syncInputsToConfig();uxScreen('Tudo pronto',state.config.userName==='Visitante'?'Seu MoveTech está pronto.':`Tudo pronto, ${state.config.userName}!`,'Você pode mudar suas escolhas quando quiser.',[opt('Entrar no MoveTech',()=>uxEnter(),['entrar','comecar','iniciar','continuar'],'')]);{const box=document.createElement('div');box.className='ux-confirm';const a=document.createElement('strong');a.textContent=uxModuleNames[state.config.scenario];const b=document.createElement('div');b.textContent='Controle: '+uxProfileNames[state.config.initialProfile]+(state.config.initialProfile==='ocular'&&state.config.combineVoiceWithOcular?' + voz':'');box.append(a,b);uxMain.insertBefore(box,uxMain.lastElementChild);}break;
+          case 'done':syncInputsToConfig();uxScreen('Tudo pronto',state.config.userName==='Visitante'?'Seu MoveTech está pronto.':`Tudo pronto, ${state.config.userName}!`,'Você pode mudar suas escolhas quando quiser.',[opt('Entrar no MoveTech',()=>uxEnter(),['entrar','comecar','iniciar','continuar','sim'],'')]);{const box=document.createElement('div');box.className='ux-confirm';const a=document.createElement('strong');a.textContent=uxModuleNames[state.config.scenario];const b=document.createElement('div');b.textContent='Controle: '+uxProfileNames[state.config.initialProfile]+(state.config.initialProfile==='ocular'&&state.config.combineVoiceWithOcular?' + voz':'');box.append(a,b);uxMain.insertBefore(box,uxMain.lastElementChild);}break;
         }
         state.wizStep=uxPage==='welcome'?1:uxPage==='name'||uxPage.startsWith('contact')||uxPage==='second'?2:uxPage==='purpose'?3:uxPage==='done'?5:4;
         el('uxBack').hidden=uxHistory.length===0;uxScanPos=-1;uxClearDwell();uxSync();refreshDemoVoiceChips();window.scrollTo(0,0);if(announce){el('uxTitle').focus({preventScroll:true});if(state.voiceGuide)speak(uxPrompt);}
@@ -5521,7 +5572,7 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         if(uxField){if(['continuar','avancar'].includes(clean)){uxFieldSave(el('uxInput')?.value||'');return true;}uxFieldSave(raw.replace(/^(meu nome [eé]|me chamo)\s+/i,'').replace(/[.!?]+$/,''));return true;}voiceNotice='Não reconheci o comando. Pode falar novamente.';uxSync();return true;};
       // Existing app can still restart configuration; legacy controls are not shown.
       goToWizardStep=function(){uxHistory=[];uxPage='welcome';uxVoiceRequested=state.speech.listening;uxDemoOn=false;document.body.classList.remove('ux-app-demo');uxDock.classList.remove('ux-demo-open');uxOpenAccess(false);uxRender(false);};
-      el('uxAppSettings').onclick=()=>{const app=el('appShell');const open=app.classList.toggle('ux-settings-open');el('uxAppControls').classList.toggle('hidden',!open);el('uxAppSettings').setAttribute('aria-expanded',String(open));};
+      el('uxAppSettings').onclick=()=>{const app=el('appShell');const open=app.classList.toggle('ux-settings-open');el('uxAppControls').classList.toggle('hidden',!open);el('uxAppSettings').setAttribute('aria-expanded',String(open));requestAnimationFrame(resizeChairCanvas);};
       el('uxAppDemo').onclick=()=>{const open=document.body.classList.toggle('ux-app-demo');toggleDemoVoiceDrawer(open);};
       state.welcomeSpoken=true;
 
@@ -5563,35 +5614,53 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
 
       // Sessão real de voz: intenção persistente, pausa durante síntese e reconexão limitada.
       let voiceRetry=null, voiceRun=false, voiceSeq=0, voiceFailures=0, voiceWatch=null;
-      function voiceSchedule(ms=400){clearTimeout(voiceRetry);if(state.speech.wanted&&!state.speech.speaking&&!document.hidden&&!voiceRun&&!voiceTesting)voiceRetry=setTimeout(voiceStart,ms);}
-      function voiceStart(){if(!state.speech.wanted||state.speech.speaking||document.hidden||voiceRun||voiceTesting)return;const wait=(state.speech.ignoreUntil||0)-performance.now();if(wait>0){voiceSchedule(wait+30);return;}try{voiceRun=true;state.speech.recognition.start();}catch(e){voiceRun=false;if(++voiceFailures<4)voiceSchedule(1000);else{state.speech.wanted=false;state.speech.message='Não foi possível iniciar. Tente novamente.';syncWaveIndicators();}}}
+      function voiceSchedule(ms=400){clearTimeout(voiceRetry);if(state.speech.wanted&&!document.hidden&&!voiceRun&&!voiceTesting)voiceRetry=setTimeout(voiceStart,ms);}
+      function voiceStart(){if(!state.speech.wanted||document.hidden||voiceRun||voiceTesting)return;try{voiceRun=true;state.speech.recognition.start();}catch(e){voiceRun=false;if(++voiceFailures<4)voiceSchedule(1000);else{state.speech.wanted=false;state.speech.message='Não foi possível iniciar. Tente novamente.';syncWaveIndicators();}}}
       initSpeechRecognition=function(){
         const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
         const rec=new SR();state.speech.recognition=rec;rec.lang='pt-BR';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=3;
         let retryDelay=450;
-        rec.onstart=()=>{if(!state.speech.wanted||state.speech.speaking||voiceTesting){try{rec.abort()}catch(e){}return;}state.speech.listening=true;state.speech.message='';if(voiceWelcomePending&&state.view==='wizard'&&uxPage==='welcome'){voiceWelcomePending=false;if(!voiceWelcomeSpoken&&state.voiceGuide){voiceWelcomeSpoken=true;speak(uxPrompt);return;}}syncWaveIndicators();};
-        rec.onresult=e=>{if(!state.speech.wanted||state.speech.speaking||voiceTesting||performance.now()<(state.speech.ignoreUntil||0)||document.hidden)return;const r=e.results[e.resultIndex];if(!r?.isFinal||!r[0])return;voiceFailures=0;retryDelay=450;voiceNotice='';let raw=r[0].transcript.trim();if(state.view==='wizard'&&!uxField){const valid=t=>uxChoices.some(c=>[normalizeText(c.label),...c.aliases.map(normalizeText)].includes(normalizeText(t).replace(/[.!?]+$/,'').trim()));if(!valid(raw))for(let i=1;i<r.length;i++){if(valid(r[i].transcript)){raw=r[i].transcript.trim();break;}}}if(raw)processVoiceCommand(raw,false);uxSync();};
+        rec.onstart=()=>{if(!state.speech.wanted||voiceTesting){try{rec.abort()}catch(e){}return;}state.speech.listening=true;state.speech.message='';if(voiceWelcomePending&&state.view==='wizard'&&uxPage==='welcome'){voiceWelcomePending=false;if(!voiceWelcomeSpoken&&state.voiceGuide){voiceWelcomeSpoken=true;speak(uxPrompt);return;}}syncWaveIndicators();};
+        rec.onresult=e=>{if(!state.speech.wanted||voiceTesting||document.hidden)return;const r=e.results[e.resultIndex];if(!r?.isFinal||!r[0])return;voiceFailures=0;retryDelay=450;voiceNotice='';let raw=r[0].transcript.trim();if(state.view==='wizard'&&!uxField){const valid=t=>uxChoices.some(c=>[normalizeText(c.label),...c.aliases.map(normalizeText)].includes(normalizeText(t).replace(/[.!?]+$/,'').trim()));if(!valid(raw))for(let i=1;i<r.length;i++){if(valid(r[i].transcript)){raw=r[i].transcript.trim();break;}}}if(raw&&acceptVoiceResult(raw)){const clean=cleanVoice(raw),now=performance.now();if(clean!==lastVoiceInput||now-lastVoiceAt>400||/^(parar|pare|frear|stop)$/.test(clean)){lastVoiceInput=clean;lastVoiceAt=now;processVoiceCommand(raw,false);}}uxSync();};
         rec.onnomatch=()=>{if(state.speech.wanted&&!state.speech.speaking&&!voiceTesting){voiceNotice='Não reconheci o comando. Pode falar novamente.';uxSync();}};
         rec.onerror=e=>{if(voiceTesting)return;state.speech.listening=false;const fatal={'not-allowed':'Permita o microfone nas configurações do navegador.','service-not-allowed':'Reconhecimento de voz bloqueado neste navegador.','audio-capture':'Microfone indisponível. Confira o dispositivo em Acessibilidade.','language-not-supported':'Reconhecimento em português indisponível.'};if(fatal[e.error]){voiceWelcomePending=false;state.speech.wanted=false;state.speech.message=fatal[e.error];}else if(e.error==='no-speech'){retryDelay=800;}else if(e.error!=='aborted'){retryDelay=1800;if(++voiceFailures>=4){state.speech.wanted=false;state.speech.message='Reconhecimento indisponível. Confira a conexão ou teste o microfone.';}}syncWaveIndicators();};
         rec.onend=()=>{voiceRun=false;state.speech.listening=false;syncWaveIndicators();voiceSchedule(retryDelay);};
       };
       toggleMicrophone=function(force){const on=typeof force==='boolean'?force:!state.speech.wanted;if(!on){voicePermissionEpoch++;voicePermissionPending=false;voiceWelcomePending=false;state.speech.wanted=false;state.speech.message='Microfone pausado.';clearTimeout(voiceRetry);try{state.speech.recognition?.abort()}catch(e){}state.speech.listening=false;syncWaveIndicators();return;}if(!state.speech.recognition){state.speech.message='Navegador sem reconhecimento de voz. Experimente Chrome.';showToast(state.speech.message);syncWaveIndicators();return;}state.speech.wanted=true;state.speech.message='Aguardando microfone…';voiceNotice='';voiceFailures=0;syncWaveIndicators();voiceStart();};
       let neuralAudio=null, neuralAvailable=null, neuralUnlock=false;
+      let spokenText='', speechEndedAt=-10000,lastVoiceInput='',lastVoiceAt=-10000;
+      const cleanVoice=t=>normalizeText(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+      function acceptVoiceResult(raw){
+        const t=cleanVoice(raw), prompt=cleanVoice(spokenText);if(!t)return false;
+        const explicitStop=/^(parar|pare|frear|stop)$/.test(t);
+        if(state.view==='app'&&explicitStop&&!(' '+prompt+' ').includes(' '+t+' '))return true;
+        const early=state.speech.speaking&&neuralAudio&&Number.isFinite(neuralAudio.duration)&&neuralAudio.duration-neuralAudio.currentTime<=.40&&neuralAudio.currentTime>0;
+        if(state.speech.speaking&&!early)return false;
+        const echo=prompt===t||(' '+prompt+' ').includes(' '+t+' ')||t.includes(prompt)&&prompt.length>8;
+        if(state.speech.speaking){
+          // Only allow a complete, contextual answer near the end of playback, never words from the prompt.
+          if(state.view!=='wizard'||uxField||echo)return false;
+          return uxChoices.some(c=>[c.label,...c.aliases].some(a=>cleanVoice(a)===t));
+        }
+        // After audio ends allow short answers immediately (e.g. "não"); suppress long echoed prompt fragments.
+        if(performance.now()-speechEndedAt<900&&echo)return false;
+        return true;
+      }
       const neuralIndex=new Map(Object.entries(neuralPrompts).map(([key,value])=>[value,key]));
       const neuralPack=fetch('./audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{neuralAvailable=new Set(Array.isArray(m?.files)?m.files:[]);return neuralAvailable;}).catch(()=>{neuralAvailable=new Set();return neuralAvailable;});
       function stopNeural(){if(neuralAudio){neuralAudio.onended=null;neuralAudio.onerror=null;neuralAudio.pause();neuralAudio=null;}}
       speak=function(text,force=false){
         if(!text||(!force&&!state.voiceGuide))return;
         const seq=++voiceSeq;clearTimeout(voiceWatch);clearTimeout(voiceRetry);stopNeural();
-        state.speech.speaking=true;try{state.speech.recognition?.abort()}catch(e){}state.speech.listening=false;syncWaveIndicators();
-        const finish=()=>{if(seq!==voiceSeq)return;clearTimeout(voiceWatch);stopNeural();state.speech.speaking=false;state.speech.ignoreUntil=performance.now()+500;syncWaveIndicators();voiceSchedule(550);};
+        spokenText=text;state.speech.speaking=true;state.speech.ignoreUntil=0;syncWaveIndicators();voiceSchedule(0);
+        const finish=()=>{if(seq!==voiceSeq)return;clearTimeout(voiceWatch);stopNeural();state.speech.speaking=false;speechEndedAt=performance.now();state.speech.ignoreUntil=0;syncWaveIndicators();voiceSchedule(0);};
         const native=()=>{if(seq!==voiceSeq)return;stopNeural();try{if(!window.speechSynthesis){finish();return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';const preferred=chooseAssistantVoice();if(preferred)u.voice=preferred;u.rate=.94;u.pitch=1;u.volume=.9;u.onend=finish;u.onerror=finish;speechSynthesis.speak(u);}catch(e){finish();}};
         try{window.speechSynthesis?.cancel()}catch(e){}
-        voiceWatch=setTimeout(()=>{if(seq===voiceSeq){++voiceSeq;try{window.speechSynthesis?.cancel()}catch(e){}stopNeural();state.speech.speaking=false;syncWaveIndicators();voiceSchedule(550);}},Math.max(12000,text.length*115+5000));
-        const key=neuralIndex.get(text);
-        if(key&&!storedVoice){const play=()=>{if(seq!==voiceSeq)return;if(!neuralAvailable?.has(key)){native();return;}const audio=new Audio('./audio/'+key+'.mp3');neuralAudio=audio;audio.volume=.92;let started=false;audio.onplaying=()=>{started=true;};audio.onended=finish;audio.onerror=()=>started?finish():native();audio.play().catch(()=>{if(seq===voiceSeq&&neuralAudio===audio){if(started)finish();else native();}});};if(neuralAvailable===null)Promise.race([neuralPack,new Promise(r=>setTimeout(r,900))]).then(play);else play();}else native();
+        voiceWatch=setTimeout(()=>{if(seq===voiceSeq){++voiceSeq;try{window.speechSynthesis?.cancel()}catch(e){}stopNeural();state.speech.speaking=false;speechEndedAt=performance.now();syncWaveIndicators();voiceSchedule(0);}},Math.max(12000,text.length*115+5000));
+        const key=neuralIndex.get(text);const unavailable=()=>{if(seq!==voiceSeq)return;finish();voiceNotice='Áudio indisponível. Confira o texto na tela.';uxSync();};
+        if(key&&!storedVoice){const play=()=>{if(seq!==voiceSeq)return;if(!neuralAvailable?.has(key)){unavailable();return;}const audio=new Audio('./audio/'+key+'.mp3');neuralAudio=audio;audio.volume=.92;let started=false;audio.onplaying=()=>{started=true;};audio.onended=finish;audio.onerror=()=>started?finish():unavailable();audio.play().catch(()=>{if(seq===voiceSeq&&neuralAudio===audio){if(started)finish();else unavailable();}});};if(neuralAvailable===null)Promise.race([neuralPack,new Promise(r=>setTimeout(r,900))]).then(play);else play();}else if(storedVoice)native();else unavailable();
       };
-      const voiceSelect=el('uxVoiceChoice');let storedVoice='';try{storedVoice=localStorage.getItem('movetech-assistant-voice')||'';}catch(e){}
+      const voiceSelect=el('uxVoiceChoice');let storedVoice='';try{storedVoice=localStorage.getItem('movetech-assistant-voice-v35')||'';}catch(e){}
       function portugueseVoices(){return (window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^pt[-_]BR$/i.test(v.lang));}
       function voiceRank(v){
         const name=normalizeText(v.name||'');
@@ -5603,19 +5672,42 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
         return (female?200:0)+(natural?85:0)+(google?120:0)+(/\bfrancisca\b/.test(name)?35:0)+(/\bthalita\b/.test(name)?30:0)-(male?300:0)+(v.default?2:0);
       }
       function chooseAssistantVoice(){const voices=portugueseVoices();return voices.find(v=>v.voiceURI===storedVoice)||voices.sort((a,b)=>voiceRank(b)-voiceRank(a))[0];}
-      function refreshAssistantVoices(){voiceSelect.replaceChildren(new Option('Automática (voz neural quando disponível)',''));portugueseVoices().sort((a,b)=>voiceRank(b)-voiceRank(a)).forEach(v=>voiceSelect.add(new Option(v.name,v.voiceURI)));voiceSelect.value=storedVoice;if(voiceSelect.selectedIndex<0)voiceSelect.value='';}
+      function refreshAssistantVoices(){voiceSelect.replaceChildren(new Option('Francisca Neural (padrão)',''));portugueseVoices().sort((a,b)=>voiceRank(b)-voiceRank(a)).forEach(v=>voiceSelect.add(new Option(v.name,v.voiceURI)));voiceSelect.value=storedVoice;if(voiceSelect.selectedIndex<0)voiceSelect.value='';}
       refreshAssistantVoices();window.speechSynthesis?.addEventListener?.('voiceschanged',refreshAssistantVoices);
-      voiceSelect.onchange=()=>{storedVoice=voiceSelect.value;try{localStorage.setItem('movetech-assistant-voice',storedVoice)}catch(e){}};
+      voiceSelect.onchange=()=>{storedVoice=voiceSelect.value;try{localStorage.setItem('movetech-assistant-voice-v35',storedVoice)}catch(e){}};
       el('uxVoicePreview').onclick=()=>speak('Olá. Que bom ter você aqui. Vamos começar, no seu ritmo?',true);
       el('uxMicTest').onclick=async()=>{if(voiceTesting)return;voiceTesting=true;const panel=el('uxMicTestPanel'),result=el('uxMicTestResult'),meter=el('uxMicLevel'),btn=el('uxMicTest');panel.hidden=false;btn.disabled=true;meter.value=0;result.textContent='Fale por alguns segundos.';clearTimeout(voiceRetry);try{state.speech.recognition?.abort()}catch(e){}state.speech.listening=false;++voiceSeq;clearTimeout(voiceWatch);stopNeural();try{window.speechSynthesis?.cancel()}catch(e){}state.speech.speaking=false;syncWaveIndicators();let stream,ctx;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!navigator.mediaDevices?.getUserMedia)throw Error('unsupported');ctx=new AC();await ctx.resume();stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});const analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser);const buf=new Float32Array(analyser.fftSize);let peak=0;const end=performance.now()+4500;while(performance.now()<end&&!document.hidden){analyser.getFloatTimeDomainData(buf);const rms=Math.sqrt(buf.reduce((a,v)=>a+v*v,0)/buf.length);peak=Math.max(peak,rms);meter.value=Math.min(1,rms*8);await new Promise(r=>setTimeout(r,90));}const name=stream.getAudioTracks()[0]?.label||'Microfone padrão';result.textContent=name+' — '+(peak>.012?'Sinal de áudio detectado. Se não reconhecer comandos, confira o serviço de voz do navegador.':'Sinal baixo ou ausente. Confira o microfone padrão, volume e permissões.');}catch(e){result.textContent='Não foi possível testar o microfone. Confira as permissões e o dispositivo de entrada.';}finally{stream?.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});meter.value=0;voiceTesting=false;btn.disabled=false;syncWaveIndicators();voiceSchedule(500);}};
       const prevGuide=setVoiceGuide;setVoiceGuide=function(on,announce=false){prevGuide(on,announce);if(!on){++voiceSeq;clearTimeout(voiceWatch);stopNeural();state.speech.speaking=false;voiceSchedule(500);syncWaveIndicators();}};
-      const priorCommand=processVoiceCommand;processVoiceCommand=function(raw,sim=false){const t=normalizeText(raw).replace(/[.!?]+$/,'').trim();if(!sim&&!eo.hidden){if(t==='cancelar'||t==='parar'||t==='voltar')eyeStop();else if(t==='tentar novamente'||t==='recalibrar')eyeStart(eyeCallback);return;}if(t==='desligar olhar'||t==='pausar olhar'){eyeStop();return;}if(t==='recalibrar olhar'){eyeStart();return;}if(t==='pausar microfone'){toggleMicrophone(false);return;}if(!sim&&state.view==='app'&&state.activeTab==='chair'&&!state.sos.open){const direction={'frente':'FWD','para frente':'FWD','andar para frente':'FWD','avancar':'FWD','esquerda':'LEFT','para esquerda':'LEFT','direita':'RIGHT','para direita':'RIGHT','re':'REV','tras':'REV','para tras':'REV'}[t];if(direction){if(state.profile==='voz'||state.voiceCombo)executeVoiceChairMove(direction);return;}if(/\b(frente|esquerda|direita|tras|andar|avancar|voltar)\b/.test(t)&&!['parar','pare','frear','stop'].includes(t))return;}priorCommand(raw,sim);};
+      function parseChairCommand(t){
+        t=cleanVoice(t).replace(/^(?:vire|gire|virar|girar|va|ir)\s+/,'').replace(/^(?:para (?:a |o )?|a )/,'');
+        if(/^(frente|reto|siga reto|andar|andar para frente|avancar|em frente)$/.test(t))return ['FWD'];
+        if(/^(re|tras|para tras|recuar)$/.test(t))return ['REV'];
+        if(/^(meia volta|retornar|dar meia volta)$/.test(t))return ['RIGHT',180];
+        const m=t.match(/^(esquerda|direita)(?: (.+))?$/);if(!m)return null;
+        const v=(m[2]||'').replace(/ graus?$/,'').trim();
+        const n={'':90,'total':90,'completa':90,'noventa':90,'quarenta e cinco':45,'quarenta cinco':45,'trinta':30,'quinze':15,'cento e oitenta':180,'meia volta':180}[v]??(/^\d+$/.test(v)?Number(v):NaN);
+        if(!Number.isFinite(n)||n<1||n>360)return null;
+        return [m[1]==='esquerda'?'LEFT':'RIGHT',n];
+      }
+      const priorCommand=processVoiceCommand;processVoiceCommand=function(raw,sim=false){
+        const t=cleanVoice(raw);if(!eo.hidden){if(['cancelar','parar','voltar'].includes(t))eyeStop();else if(['tentar novamente','recalibrar'].includes(t))eyeStart(eyeCallback);return;}
+        if(t==='desligar olhar'||t==='pausar olhar'){eyeStop();return;}if(t==='recalibrar olhar'){eyeStart();return;}if(t==='pausar microfone'){toggleMicrophone(false);return;}
+        if(state.view==='app'&&!state.sos.open){
+          if(['parar','pare','frear','stop'].includes(t)){triggerGlobalStop('Voz');return;}
+          if(state.activeTab==='auto'&&!sim){showToast('O módulo automotivo não recebe comandos de voz.');return;}
+          if(state.activeTab==='chair'){
+            const cmd=parseChairCommand(t);if(cmd){if(sim||state.profile==='voz'||state.voiceCombo)executeVoiceChairMove(...cmd);return;}
+            if(/\b(frente|esquerda|direita|tras|andar|avancar|voltar|reto)\b/.test(t))return;
+          }
+        }priorCommand(raw,sim);
+      };
       // WebGazer somente sob solicitação. Sem conexão com equipamentos físicos.
+      let eyeRecords=0,eyeRecordErrors=0,eyePreview=null;
       let eyeMode='off',eyeLib=null,eyeLoad=null,eyeGeneration=0,eyeTarget=null,eyeLocked=null,eyeSince=0,eyeLast=0,eyeSmooth=null,eyeCallback=null,eyeTimers=[],eyeWatch=null,eyeSamples=[],eyePointXY=null;
       const eo=el('eyeOverlay'),ep=el('eyePoint'),ec=el('eyeCursor'),et=el('eyeToolbar');
       function eyeDelay(ms,fn){const id=setTimeout(fn,ms);eyeTimers.push(id);}
       function eyeClear(){if(eyeTarget){eyeTarget.classList.remove('eye-select');eyeTarget.style.removeProperty('--eye-progress');}eyeTarget=null;eyeSince=0;}
-      function eyeStop(){eyeGeneration++;eyeMode='off';eyeTimers.forEach(clearTimeout);eyeTimers=[];clearInterval(eyeWatch);eyeClear();eyeLocked=null;eyeSmooth=null;eyeCallback=null;eo.hidden=true;ep.hidden=true;ec.hidden=true;et.hidden=true;eo.classList.remove('calibrating');try{eyeLib?.end()}catch(e){}document.querySelectorAll('video[id^="webgazer"]').forEach(v=>{v.srcObject?.getTracks().forEach(t=>t.stop());});stopChair(false,'Controle ocular desligado');}
+      function eyeStop(){eyeGeneration++;eyeMode='off';el('eyeVideoPreview').hidden=true;el('eyeVideoPreview').srcObject=null;eyeTimers.forEach(clearTimeout);eyeTimers=[];clearInterval(eyeWatch);eyeClear();eyeLocked=null;eyeSmooth=null;eyeCallback=null;eo.hidden=true;ep.hidden=true;ec.hidden=true;et.hidden=true;eo.classList.remove('calibrating');try{eyeLib?.end()}catch(e){}document.querySelectorAll('video[id^="webgazer"]').forEach(v=>{v.srcObject?.getTracks().forEach(t=>t.stop());});stopChair(false,'Controle ocular desligado');}
       function eyeLoadLib(){
         if(window.webgazer)return Promise.resolve(window.webgazer);
         if(!eyeLoad)eyeLoad=(async()=>{
@@ -5626,24 +5718,47 @@ html[data-contrast=high] .wizard-header,html[data-contrast=high] .app-header,htm
       }
       function eyeFail(msg){const cb=eyeCallback;eyeStop();eyeCallback=cb;eo.hidden=false;el('eyeTitle').textContent='Não foi possível iniciar o olhar';el('eyeMessage').textContent=msg;el('eyeRetry').hidden=false;el('eyeCancel').textContent='Voltar';}
       async function eyeStart(cb=null){
-        eyeStop();eyeCallback=cb;const gen=eyeGeneration;eyeMode='loading';eo.hidden=false;el('eyeTitle').textContent='Controle pelo olhar';el('eyeMessage').textContent='Autorize a câmera. Mantenha o rosto iluminado e o celular firme.';el('eyeRetry').hidden=true;el('eyeCancel').textContent='Cancelar';
+        eyeStop();eyeCallback=cb;const gen=eyeGeneration;eyeMode='loading';eyeRecords=0;eyeRecordErrors=0;el('eyeDiagnostics').hidden=true;eo.hidden=false;el('eyeTitle').textContent='Controle pelo olhar';el('eyeMessage').textContent='Autorize a câmera. Mantenha o rosto iluminado e o celular firme.';el('eyeRetry').hidden=true;el('eyeCancel').textContent='Cancelar';
         if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){eyeFail('Abra o MoveTech em HTTPS ou localhost para usar a câmera.');return;}
         let phase='biblioteca',stream=null;
         try{
           el('eyeMessage').textContent='Preparando reconhecimento do olhar…';const lib=await eyeLoadLib();if(gen!==eyeGeneration)return;eyeLib=lib;
-          phase='camera';el('eyeMessage').textContent='Autorize a câmera frontal.';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'}},audio:false});stream.getTracks().forEach(t=>t.stop());stream=null;if(gen!==eyeGeneration)return;
-          phase='modelo';el('eyeMessage').textContent='Câmera autorizada. Preparando detecção do rosto…';lib.saveDataAcrossSessions?.(false);lib.setGazeListener(data=>{if(gen===eyeGeneration)eyePrediction(data);});
+          phase='camera';el('eyeMessage').textContent='Autorize a câmera frontal.';try{await lib.setCameraConstraints?.({facingMode:'user',width:{ideal:640},height:{ideal:480}});}catch(e){console.warn('Resolução da câmera:',e);}
+          phase='modelo';el('eyeMessage').textContent='Preparando a câmera e a detecção do rosto…';lib.saveDataAcrossSessions?.(false);lib.setGazeListener(data=>{if(gen===eyeGeneration)eyePrediction(data);});
           const start=Promise.resolve(lib.begin()).then(()=>{if(gen!==eyeGeneration){try{lib.end()}catch(e){}throw Error('Cancelado');}});let timeout;try{await Promise.race([start,new Promise((_,r)=>{timeout=setTimeout(()=>r(Error('Tempo de inicialização excedido')),60000);})]);}finally{clearTimeout(timeout);}if(gen!==eyeGeneration)return;
           phase='rosto';const until=performance.now()+35000;while(typeof lib.isReady==='function'&&!lib.isReady()&&performance.now()<until){await new Promise(r=>setTimeout(r,250));if(gen!==eyeGeneration)return;}if(typeof lib.isReady==='function'&&!lib.isReady())throw Error('Rastreador não ficou pronto');
-          lib.showVideoPreview?.(false);lib.showPredictionPoints?.(false);lib.showFaceOverlay?.(false);lib.showFaceFeedbackBox?.(false);lib.removeMouseEventListeners?.();phase='calibracao';try{await lib.clearData?.()}catch(e){console.warn('[MoveTech] Não foi possível limpar dados anteriores',e);}if(gen!==eyeGeneration)return;eyeCalibrate(gen);
-        }catch(e){stream?.getTracks().forEach(t=>t.stop());console.error('[MoveTech olhar]',phase,e);if(gen!==eyeGeneration)return;const msg=e.name==='NotAllowedError'?'A câmera não foi autorizada. Confira a permissão do site.':e.name==='NotFoundError'?'Nenhuma câmera foi encontrada.':e.name==='NotReadableError'?'A câmera está ocupada ou não pode ser aberta.':phase==='biblioteca'?'A biblioteca de reconhecimento não carregou. Tente novamente.':phase==='camera'?'Não foi possível abrir a câmera.':phase==='modelo'?'Câmera autorizada, mas o modelo de reconhecimento não iniciou. Tente novamente ou use a voz.':phase==='rosto'?'A detecção do rosto não ficou pronta. Confira a iluminação e tente novamente.':'Não foi possível iniciar a calibração. Tente novamente.';eyeFail(msg);}
+          lib.showVideoPreview?.(false);lib.showVideo?.(false);lib.showPredictionPoints?.(false);lib.showFaceOverlay?.(false);lib.showFaceFeedbackBox?.(false);lib.removeMouseEventListeners?.();phase='calibracao';try{await lib.clearData?.()}catch(e){console.warn('[MoveTech] Não foi possível limpar dados anteriores',e);}if(gen!==eyeGeneration)return;if(typeof lib.recordScreenPosition!=='function')throw Error('recordScreenPosition indisponível');
+          const feed=document.getElementById('webgazerVideoFeed');const preview=el('eyeVideoPreview');
+          if(feed?.srcObject){preview.srcObject=feed.srcObject;preview.hidden=false;preview.play().catch(()=>{});el('eyeMessage').textContent='Confira se seu rosto está enquadrado. Os pontos vão aparecer em instantes.';await new Promise(r=>setTimeout(r,2500));preview.hidden=true;preview.srcObject=null;}
+          if(gen!==eyeGeneration)return;eyeCalibrate(gen);
+        }catch(e){stream?.getTracks().forEach(t=>t.stop());console.error('[MoveTech olhar]',phase,e);if(gen!==eyeGeneration)return;const msg=e.name==='NotAllowedError'?'A câmera não foi autorizada. Confira a permissão do site.':e.name==='NotFoundError'?'Nenhuma câmera foi encontrada.':e.name==='NotReadableError'?'A câmera está ocupada ou não pode ser aberta.':phase==='biblioteca'?'A biblioteca de reconhecimento não carregou. Tente novamente.':phase==='camera'?'Não foi possível abrir a câmera.':phase==='modelo'?'Câmera autorizada, mas o modelo de reconhecimento não iniciou. Tente novamente ou use a voz.':phase==='rosto'?'A detecção do rosto não ficou pronta. Confira a iluminação e tente novamente.':'Não foi possível iniciar a calibração. Tente novamente.';eyeFail(msg);el('eyeDiagnostics').hidden=false;el('eyeDiagnostics').textContent='Etapa: '+phase+' • '+(e.message||e.name||'erro desconhecido');}
       }
-      function eyeCalibrate(gen){eyeMode='calibration';eo.classList.add('calibrating');el('eyeTitle').textContent='Siga os pontos com os olhos';el('eyeMessage').textContent='Não precisa tocar. Mantenha o rosto parado.';el('eyeRetry').hidden=true;const pts=[[.5,.5],[.15,.3],[.5,.3],[.85,.3],[.15,.55],[.85,.55],[.15,.76],[.5,.76],[.85,.76]];let i=0;function next(){if(gen!==eyeGeneration)return;if(i===pts.length){eyeValidate(gen);return;}const [a,b]=pts[i++];const x=innerWidth*a,y=innerHeight*b;ep.style.left=x+'px';ep.style.top=y+'px';ep.hidden=false;el('eyeTitle').textContent=`Olhe para o ponto (${i} de ${pts.length})`;eyeDelay(900,()=>{for(let j=0;j<7;j++)eyeDelay(j*160,()=>{if(gen===eyeGeneration)try{eyeLib.recordScreenPosition(x,y,'click')}catch(e){}});eyeDelay(1250,next);});}eyeDelay(1500,next);}
-      function eyeValidate(gen){eyeMode='validation';eyePointXY={x:innerWidth*.5,y:innerHeight*.52};ep.style.left=eyePointXY.x+'px';ep.style.top=eyePointXY.y+'px';el('eyeTitle').textContent='Olhe para o ponto central';eyeSamples=[];eyeDelay(1200,()=>{eyeSamples=[];eyeDelay(2400,()=>{if(gen!==eyeGeneration)return;const good=eyeSamples.filter(d=>Math.hypot(d.x-eyePointXY.x,d.y-eyePointXY.y)<Math.min(innerWidth,innerHeight)*.32).length;if(eyeSamples.length<8||good/eyeSamples.length<.55){eyeFail('O olhar não foi identificado com precisão suficiente. Melhore a luz e recalibre, ou volte para escolher outro controle.');return;}eyeMode='active';eo.hidden=true;ep.hidden=true;eo.classList.remove('calibrating');et.hidden=false;eyeLast=performance.now();eyeWatch=setInterval(()=>{if(performance.now()-eyeLast>500){eyeClear();ec.hidden=true;eyeSmooth=null;el('eyeState').textContent='Olhar perdido';if(state.profile==='ocular')stopChair(false,'Olhar perdido');}},200);const cb=eyeCallback;eyeCallback=null;cb?.();showToast('Olhar experimental ativo.');});});}
+      function eyeCalibrate(gen){
+        eyeMode='calibration';eo.classList.add('calibrating');el('eyeTitle').textContent='Siga os pontos com os olhos';el('eyeMessage').textContent='Mantenha o rosto parado. O ponto avança sozinho.';el('eyeRetry').hidden=true;
+        const pts=[[.5,.5],[.16,.3],[.5,.3],[.84,.3],[.16,.55],[.84,.55],[.16,.76],[.5,.76],[.84,.76]];let i=0;
+        async function next(){
+          if(gen!==eyeGeneration)return;if(i===pts.length){eyeValidate(gen);return;}
+          const [a,b]=pts[i++],x=innerWidth*a,y=innerHeight*b;ep.style.left=x+'px';ep.style.top=y+'px';ep.hidden=false;el('eyeTitle').textContent=`Olhe para o ponto (${i} de ${pts.length})`;
+          await new Promise(r=>setTimeout(r,1100));
+          for(let j=0;j<10;j++){if(gen!==eyeGeneration)return;try{await eyeLib.recordScreenPosition(x,y,'click');eyeRecords++;}catch(e){eyeRecordErrors++;console.warn('Calibração:',e);}await new Promise(r=>setTimeout(r,220));}
+          if(gen===eyeGeneration)next();
+        }
+        speak('Calibração iniciada. Siga os pontos com os olhos.');eyeDelay(3000,next);
+      }
+      function eyeValidate(gen){
+        eyeMode='validation';eyePointXY={x:innerWidth*.5,y:innerHeight*.52};ep.style.left=eyePointXY.x+'px';ep.style.top=eyePointXY.y+'px';el('eyeTitle').textContent='Olhe para o ponto central';eyeSamples=[];speak('Olhe para o centro.');
+        eyeDelay(1800,()=>{eyeSamples=[];eyeDelay(6500,()=>{
+          if(gen!==eyeGeneration)return;
+          const good=eyeSamples.filter(d=>Math.hypot(d.x-eyePointXY.x,d.y-eyePointXY.y)<Math.min(innerWidth,innerHeight)*.32).length;
+          if(eyeSamples.length<6||good/eyeSamples.length<.55){const n=eyeSamples.length;eyeFail(n<6?'A câmera abriu, mas o rastreador não produziu estimativas suficientes. Confira a luz, mantenha os olhos visíveis e tente novamente.':'O olhar foi detectado, mas a precisão ainda é baixa. Apoie o aparelho e recalibre.');el('eyeDiagnostics').hidden=false;el('eyeDiagnostics').textContent=`Amostras: ${n} • próximas do alvo: ${good} • chamadas de calibração: ${eyeRecords} • erros: ${eyeRecordErrors}`;return;}
+          eyeMode='active';eo.hidden=true;ep.hidden=true;eo.classList.remove('calibrating');et.hidden=false;eyeLast=performance.now();eyeWatch=setInterval(()=>{if(performance.now()-eyeLast>650){eyeClear();ec.hidden=true;eyeSmooth=null;el('eyeState').textContent='Olhar perdido';if(state.profile==='ocular')stopChair(false,'Olhar perdido');}},200);const cb=eyeCallback;eyeCallback=null;if(cb)cb();else speak('Olhar pronto.');showToast('Olhar experimental ativo.');
+        });});
+      }
       function eyePrediction(d){if(!d||!Number.isFinite(d.x)||!Number.isFinite(d.y)){if(eyeMode==='active'){eyeClear();ec.hidden=true;eyeSmooth=null;if(state.profile==='ocular')stopChair(false,'Olhar perdido');}return;}if(eyeMode==='validation'){eyeSamples.push(d);return;}if(eyeMode!=='active'||document.hidden)return;eyeLast=performance.now();el('eyeState').textContent='Olhar ativo';if(d.x<0||d.y<0||d.x>innerWidth||d.y>innerHeight){eyeClear();eyeLocked=null;ec.hidden=true;eyeSmooth=null;if(state.profile==='ocular')stopChair(false,'Olhar fora da tela');return;}eyeSmooth=eyeSmooth?{x:eyeSmooth.x*.68+d.x*.32,y:eyeSmooth.y*.68+d.y*.32}:{x:d.x,y:d.y};const {x,y}=eyeSmooth;ec.style.left=x+'px';ec.style.top=y+'px';ec.hidden=false;let target=document.elementFromPoint(x,y)?.closest('button');if(target&&(!target.getClientRects().length||target.disabled||(target.closest('#eyeToolbar')&&target.id!=='eyePause')||target.closest('#eyeOverlay')||target.id==='btnOpenSos'||target.closest('#voiceDemoDock')))target=null;if(target!==eyeLocked)eyeLocked=null;if(target===eyeLocked)return;if(target!==eyeTarget){if(state.profile==='ocular'&&state.chair.activeDir&&target?.dataset.dir!==state.chair.activeDir)stopChair(false,'Olhar saiu do comando');eyeClear();eyeTarget=target;eyeSince=performance.now();if(target)target.classList.add('eye-select');}if(!target)return;const dwell=target.id==='btnGlobalStop'||target.dataset.dir==='STOP'?500:1500;const elapsed=performance.now()-eyeSince;target.style.setProperty('--eye-progress',Math.min(100,elapsed/dwell*100)+'%');if(elapsed<dwell)return;eyeLocked=target;eyeClear();if(target.dataset.dir){if(state.view==='app'&&state.profile==='ocular'){if(target.dataset.dir==='STOP')stopChair(true,'Olhar');else{stopChair(false);startChairMove(target.dataset.dir,'Olhar experimental');state.chair.voicePulseTimer=setTimeout(()=>stopChair(false,'Pulso ocular concluído'),600);}}}else target.click();}
       el('eyeCancel').onclick=eyeStop;el('eyePause').onclick=eyeStop;el('eyeRetry').onclick=()=>eyeStart(eyeCallback);el('uxCamera').onclick=()=>{uxOpenAccess(false);eyeStart();};el('appCamera').onclick=()=>{setProfile('ocular',false);eyeStart();};
       document.addEventListener('visibilitychange',()=>{if(document.hidden){eyeStop();clearTimeout(voiceRetry);try{state.speech.recognition?.abort()}catch(e){}stopChair(false,'Tela oculta');}else voiceSchedule(500);});window.addEventListener('pagehide',()=>{eyeStop();toggleMicrophone(false);});window.addEventListener('resize',()=>{if(eyeMode==='active')eyeStop();});
 
+      if(window.ResizeObserver)new ResizeObserver(()=>resizeChairCanvas()).observe(chairWrap);
       if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);initSpeechRecognition();setHighContrast(false);setVoiceGuide(true);selectEntryMode('voz');goToWizardStep(1);syncWaveIndicators();updateRouteUI();syncAutoUI();requestAnimationFrame(frame);startSplashSequence();
 
     })();
