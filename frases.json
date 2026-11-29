@@ -1,0 +1,22 @@
+{
+  "welcome": "Olá! Vamos começar? Diga voz, toque ou ajuda.",
+  "name": "Como podemos chamar você? Diga seu nome ou pule.",
+  "purpose": "Como podemos ajudar? Diga cadeira, rotas ou carro.",
+  "touch": "Você consegue tocar na tela? Sim, com dificuldade, ou não.",
+  "tremor": "Quer evitar toques acidentais? Diga sim ou não.",
+  "speech": "Você consegue usar a voz?",
+  "voicechoice": "Prefere usar somente a voz, ou voz e olhar?",
+  "eyevoice": "Vamos combinar voz e olhar?",
+  "novOICE": "Prefere usar o olhar, um acionador, ou receber ajuda?",
+  "eyesolo": "Quer experimentar o controle pelo olhar?",
+  "support": "Você pode usar a varredura, ou voltar às opções.",
+  "camera": "Vamos testar o olhar? Diga ativar câmera, ou agora não.",
+  "contact": "Quer cadastrar um contato de confiança? É opcional.",
+  "contactName": "Qual é o nome do contato? Diga o nome ou pule.",
+  "contactPhone": "Qual é o telefone do contato? Diga os números ou pule.",
+  "second": "Quer adicionar outro contato?",
+  "contact2Name": "Qual é o nome do segundo contato? Diga o nome ou pule.",
+  "contact2Phone": "Qual é o telefone do segundo contato? Diga os números ou pule.",
+  "done": "Tudo pronto! Diga entrar para começar.",
+  "preview": "Olá. Que bom ter você aqui. Vamos começar, no seu ritmo?"
+}
